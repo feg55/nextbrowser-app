@@ -3801,7 +3801,7 @@ code { background: var(--surface-4); padding: 1px 5px; border-radius: 4px; }
   right: 18px;
   z-index: 1001;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: 11px;
   width: min(480px, calc(100vw - 36px));
@@ -3828,13 +3828,31 @@ code { background: var(--surface-4); padding: 1px 5px; border-radius: 4px; }
   padding: 16px;
   background: var(--overlay);
 }
+.runtime-update-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 11px;
+}
 .runtime-update-overlay .runtime-update-progress-card {
   position: static;
-  width: min(420px, 100%);
-  max-height: 85vh;
+  zoom: var(--dialog-scale);
+  width: min(480px, 100%);
+  max-height: calc(85vh / var(--dialog-scale));
+  padding: 16px;
+  gap: 14px;
+  overflow-wrap: anywhere;
   overflow-y: auto;
   animation: browser-install-enter 160ms ease-out both;
 }
+.needs-attention .runtime-update-header {
+  align-items: center;
+  margin-inline: -16px;
+  padding: 0 16px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.needs-attention .runtime-update-progress-copy strong { font-size: 16px; }
+.needs-attention .runtime-update-progress-copy .small { font-size: 13px; }
 .runtime-update-progress-mark {
   display: grid;
   width: 34px;
@@ -3847,30 +3865,30 @@ code { background: var(--surface-4); padding: 1px 5px; border-radius: 4px; }
 .runtime-update-progress-mark.is-ready { color: var(--green); background: color-mix(in srgb, var(--green) 14%, transparent); }
 /* Deliberately calmer than a hard error color: this state is "needs a
    decision," not "something is broken/unsafe." */
-.runtime-update-progress-mark.is-error { width: 28px; height: 28px; color: var(--warn); background: var(--warn-soft); }
+.runtime-update-progress-mark.is-error { color: var(--warn); background: var(--warn-soft); }
 .runtime-update-progress-copy { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .runtime-update-progress-copy strong { font-size: 14px; }
 .runtime-update-errors {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
-  margin-top: 4px;
 }
 .runtime-update-error {
-  padding: 9px;
+  padding: 12px;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--surface-2);
 }
 .runtime-update-error-heading {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: 3px 8px;
   font-size: 12px;
   color: var(--muted);
 }
 .runtime-update-error-code {
-  flex: none;
   color: var(--muted);
   font-size: 11px;
 }
@@ -3879,7 +3897,8 @@ code { background: var(--surface-4); padding: 1px 5px; border-radius: 4px; }
    weight the rest of the card otherwise steals with size and red. */
 .runtime-update-recovery { color: var(--text); font-weight: 600; font-size: 13px; margin-top: 2px !important; }
 .runtime-update-detail { margin-top: 4px; }
-.runtime-update-error-actions { gap: 6px; margin-top: 8px; }
+.runtime-update-error-actions { flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.runtime-update-error-actions button { flex: 1 1 160px; }
 .runtime-update-requirements { margin: 4px 0 0; color: var(--muted); font-size: 11px; line-height: 1.4; }
 .runtime-update-progress-track {
   height: 4px;
@@ -4177,7 +4196,11 @@ code { background: var(--surface-4); padding: 1px 5px; border-radius: 4px; }
   overflow-wrap: anywhere;
 }
 /* Settings: a section rail on the left, one scrolling panel on the right. */
+.settings-overlay, .runtime-update-overlay {
+  --dialog-scale: clamp(1, min(100vw / 1440px, 100vh / 900px), 1.65);
+}
 .modal-card.settings-modal {
+  zoom: var(--dialog-scale);
   width: min(760px, calc(100vw - 32px));
   height: min(600px, calc(100vh - 48px));
   padding: 0;
@@ -4197,7 +4220,7 @@ code { background: var(--surface-4); padding: 1px 5px; border-radius: 4px; }
 .settings-modal-header strong { font-size: 14px; font-weight: 650; }
 .settings-layout { display: flex; flex: 1; min-height: 0; }
 .settings-rail {
-  width: 176px;
+  width: 212px;
   flex: none;
   display: flex;
   flex-direction: column;
@@ -4225,7 +4248,7 @@ code { background: var(--surface-4); padding: 1px 5px; border-radius: 4px; }
 .settings-rail-item:hover { background: var(--surface-2); color: var(--text); }
 .settings-rail-item.is-active { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
 .settings-rail-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.settings-rail-item > span:first-of-type { flex: 1; min-width: 0; }
+.settings-rail-item > span:first-of-type { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .settings-rail-dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--warn); box-shadow: 0 0 0 3px var(--warn-soft); }
 .settings-panel {
   flex: 1;
@@ -4277,7 +4300,7 @@ code { background: var(--surface-4); padding: 1px 5px; border-radius: 4px; }
 .settings-proxy-usage .proxy-usage-date-range { flex-wrap: wrap; }
 .settings-proxy-usage .proxy-usage-presets { flex-wrap: wrap; }
 @media (max-width: 600px) {
-  .settings-rail { width: 120px; padding: 8px 4px; }
+  .settings-rail { width: min(190px, 40vw); padding: 8px 4px; }
   .settings-rail-item { padding: 8px 6px; gap: 6px; }
   .settings-panel { padding: 14px 12px; }
   .settings-runtime-row { flex-wrap: wrap; }
@@ -5042,7 +5065,7 @@ code { background: var(--surface-4); padding: 1px 5px; border-radius: 4px; }
   display: flex;
   flex-direction: column;
   gap: 18px;
-  width: min(400px, calc(100vw - 32px));
+  width: min(480px, calc(100vw - 32px));
   padding: 20px;
 }
 .guide-action-modal-heading {
@@ -6296,7 +6319,8 @@ code { background: var(--surface-4); padding: 1px 5px; border-radius: 4px; }
   padding: 28px;
   text-align: center;
 }
-.scheduled-empty-state .muted { max-width: 360px; }
+.scheduled-empty-state strong { font-size: 16px; }
+.scheduled-empty-state .muted { max-width: 460px; font-size: 14px; line-height: 1.5; }
 .scheduled-empty-icon {
   width: 44px;
   height: 44px;
@@ -6499,6 +6523,7 @@ code { background: var(--surface-4); padding: 1px 5px; border-radius: 4px; }
 
 /* Guide */
 .guide-page {
+  zoom: clamp(1, calc(100vw / 1380px), 1.8);
   line-height: 1.6;
   padding-bottom: 64px;
 }
@@ -6636,8 +6661,10 @@ code { background: var(--surface-4); padding: 1px 5px; border-radius: 4px; }
   gap: 10px;
   min-height: 130px;
 }
-.demo-card, .usage-card {
-  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+/* Keep the lift alongside the shared .claw-card theme transitions. */
+.guide-page :is(.demo-card, .feature-card, .usage-card) {
+  letter-spacing: .015em;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 220ms ease, transform 280ms ease;
 }
 .demo-card:hover, .usage-card:hover {
   border-color: var(--line-strong);
@@ -6652,7 +6679,6 @@ code { background: var(--surface-4); padding: 1px 5px; border-radius: 4px; }
   color: var(--text);
   text-align: left;
   cursor: pointer;
-  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 .feature-card:hover {
   border-color: var(--line-strong);
@@ -6693,14 +6719,15 @@ code { background: var(--surface-4); padding: 1px 5px; border-radius: 4px; }
   border-radius: 11px;
   flex: none;
 }
-.feature-title { font-size: 15px; }
+.feature-title { font-size: 15px; letter-spacing: .015em; }
 .feature-caption { margin: 0; font-size: 12.5px; line-height: 1.45; }
 .feature-action,
 .usage-card-action {
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
-  gap: 4px;
+  gap: 1px;
+  letter-spacing: .02em;
   margin-top: auto;
   color: var(--tint, var(--accent-text));
   font-size: 12px;
@@ -6710,11 +6737,18 @@ code { background: var(--surface-4); padding: 1px 5px; border-radius: 4px; }
    white card the pale ones (cyan, teal) fell to about 1.5:1. */
 .feature-action svg,
 .usage-card-action svg {
-  transition: transform 150ms ease;
+  transition: transform 280ms ease;
 }
 .feature-card:hover .feature-action svg,
 .usage-card:hover .usage-card-action svg {
-  transform: translateX(3px);
+  transform: translateX(2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Keep only the small pointer feedback on guide cards. */
+  .guide-page :is(.feature-card, .usage-card, .feature-action svg, .usage-card-action svg, .quick-step-chevron) {
+    transition-duration: 160ms !important;
+  }
+  .guide-page :is(.feature-card, .usage-card):hover { transform: translateY(-1px); }
 }
 .guide-features { margin-top: 28px; }
 .guide-features-heading {
