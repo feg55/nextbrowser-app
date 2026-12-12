@@ -71,7 +71,7 @@ export function ScheduledRunsPanel({ asPage = false, onClose }: { asPage?: boole
     .sort((a, b) => b.updatedAt - a.updatedAt);
 
   const createButton = (
-    <button className="btn-bordered-prominent" onClick={() => { setExpanded(true); setEditor("new"); }}>
+    <button className="btn-bordered-prominent" data-learn="schedule-new" onClick={() => { setExpanded(true); setEditor("new"); }}>
       <Icon name="plus" size={14} /> {translate("New schedule")}
     </button>
   );
@@ -96,7 +96,7 @@ export function ScheduledRunsPanel({ asPage = false, onClose }: { asPage?: boole
           <span className="section">{translate("Scheduled runs")}</span>
           {runs.length > 0 && <Tooltip content={translate("Scheduled runs")}><span className="profiles-count">{runs.length}</span></Tooltip>}
         </button></Tooltip>
-        <Tooltip content={translate("New schedule")}><button className="plain-icon-btn" onClick={() => { setExpanded(true); setEditor("new"); }}>
+        <Tooltip content={translate("New schedule")}><button className="plain-icon-btn" data-learn="schedule-new" aria-label={translate("New schedule")} onClick={() => { setExpanded(true); setEditor("new"); }}>
           <Icon name="plus.circle" size={18} />
         </button></Tooltip>
       </div>}
