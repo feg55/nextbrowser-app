@@ -4197,7 +4197,8 @@ code { background: var(--surface-4); padding: 1px 5px; border-radius: 4px; }
 }
 /* Settings: a section rail on the left, one scrolling panel on the right. */
 .settings-overlay, .runtime-update-overlay {
-  --dialog-scale: clamp(1, min(100vw / 1440px, 100vh / 900px), 1.65);
+  /* A viewport-only ratio would cancel native zoom between the limits. */
+  --dialog-scale: clamp(1, .4 + .6 * min(100vw / 1440px, 100vh / 900px), 1.65);
 }
 .modal-card.settings-modal {
   zoom: var(--dialog-scale);
@@ -4300,6 +4301,7 @@ code { background: var(--surface-4); padding: 1px 5px; border-radius: 4px; }
 .settings-proxy-usage .proxy-usage-date-range { flex-wrap: wrap; }
 .settings-proxy-usage .proxy-usage-presets { flex-wrap: wrap; }
 @media (max-width: 600px) {
+  .settings-diagnostics { flex-direction: column; align-items: stretch; gap: 8px; overflow-wrap: anywhere; }
   .settings-rail { width: min(190px, 40vw); padding: 8px 4px; }
   .settings-rail-item { padding: 8px 6px; gap: 6px; }
   .settings-panel { padding: 14px 12px; }
@@ -6520,7 +6522,8 @@ code { background: var(--surface-4); padding: 1px 5px; border-radius: 4px; }
 
 /* Guide */
 .guide-page {
-  zoom: clamp(1, calc(100vw / 1380px), 1.8);
+  /* Leave room for the lesson footer on short displays and preserve native zoom steps. */
+  zoom: clamp(1, .4 + .6 * min(100vw / 1380px, 100vh / 780px), 1.8);
   line-height: 1.6;
   padding-top: 12px;
   padding-bottom: 64px;
